@@ -1,1 +1,29 @@
-<p>available-resources works!</p>
+<div class="table-container">
+  <h2>Available Resources</h2>
+
+  @if (availableResources.length > 0) {
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Job Role</th>
+          <th>Available Capacity</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (resource of availableResources; track resource.id) {
+          <tr>
+            <td>{{ resource.name }}</td>
+            <td>{{ resource.email }}</td>
+            <td>{{ resource.jobRole }}</td>
+            <td>{{ resource.capacity }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p class="empty-message">No available resources found.</p>
+  }
+</div>

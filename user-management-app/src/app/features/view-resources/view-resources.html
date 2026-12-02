@@ -1,1 +1,23 @@
-<p>view-resources works!</p>
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Job Role</th>
+                <th>Available Capacity</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @for (resource of resources; track resource.id) {
+            <tr>
+                <td>{{ resource.name }}</td>
+                <td>{{ resource.email }}</td>
+                <td>{{ resource.jobRole }}</td>
+                <td>{{ resource.capacity }}</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>

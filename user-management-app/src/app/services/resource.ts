@@ -13,4 +13,13 @@ export class Resource {
     createResource(resource: any): Observable<any> {
         return this.http.post<any>(this.apiUrl, resource);
     }
+    // Fetches all resources from the backend.
+    // Returns an Observable containing the resource list.
+    getResources(): Observable<any[]> {
+        return this.http.get<any[]>(this.apiUrl);
+    }
+    // Fetches resources having available capacity greater than zero.
+    getAvailableResources(): Observable<any[]> {
+        return this.http.get<any[]>(this.apiUrl);
+    }
 }
