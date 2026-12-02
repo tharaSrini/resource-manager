@@ -1,0 +1,77 @@
+<div class="form-container">
+    <div class="form-header">
+        <h2>Create Resource</h2>
+        <p>Add a new resource to the system</p>
+    </div>
+
+    <form [formGroup]="resourceForm" class="resource-form" (ngSubmit)="onSubmit()">
+
+        <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" formControlName="name" id="name" placeholder="Enter full name" required />
+            @if(resourceForm.get('name')?.touched && resourceForm.get('name')?.hasError('required')){
+            <small class="error-message">
+                Name is required
+            </small>
+            }
+            @if (resourceForm.get('name')?.touched &&
+            resourceForm.get('name')?.hasError('minlength')) {
+            <small class="error-message">
+                Minimum 3 characters required
+            </small>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email ID</label>
+            <input type="email" formControlName="email" id="email" placeholder="Enter email address" required />
+            @if(resourceForm.get('email')?.touched && resourceForm.get('email')?.hasError('required')){
+            <small class="error-message">
+                Email is required
+            </small>
+            }
+            @if(resourceForm.get('email')?.touched && resourceForm.get('email')?.hasError('email')){
+            <small class="error-message">
+                Invalid Email format
+            </small>
+            }
+
+        </div>
+
+        <div class="form-group">
+            <label for="jobRole">Job Role</label>
+            <input type="text" formControlName="jobRole" id="jobRole" placeholder="Enter job role" required />
+            @if(resourceForm.get('jobRole')?.touched && resourceForm.get('jobRole')?.hasError('required')){
+            <small class="error-message">
+                Job Role is required
+            </small>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="capacity">Available Capacity(in days)</label>
+            <input type="number" formControlName="capacity" id="capacity" placeholder="Enter available capacity" min="0"
+                required />
+            @if(resourceForm.get('capacity')?.touched && resourceForm.get('capacity')?.hasError('required')){
+            <small class="error-message">
+                Available Capacity is required
+            </small>
+            }
+            @if(resourceForm.get('capacity')?.touched &&
+            resourceForm.get('capacity')?.hasError('min')) {
+            <small class="error-message">
+                Available Capacity cannot be negative
+            </small>
+            }
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="submit-btn">
+                Create Resource
+            </button>
+        </div>
+@if(successMsg){
+    <p class="success-message">{{ successMsg }}</p>
+}
+    </form>
+</div>

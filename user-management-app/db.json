@@ -1,0 +1,11 @@
+{
+  "resources": [
+    {
+      "name": "Pavithra Srinivasan",
+      "email": "pavithravs45@gmail.com",
+      "jobRole": "Angular Developer",
+      "capacity": 12,
+      "id": 1
+    }
+  ]
+}
